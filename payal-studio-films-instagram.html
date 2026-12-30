@@ -324,6 +324,24 @@ render();
 <a class="instagram-follow" href="https://www.instagram.com/shivomrana273/" target="_blank" rel="noopener noreferrer" aria-label="Follow Payal Studio Films on Instagram">
 Follow on Instagram · @shivomrana273
 </a>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAt4rRb-WSbJUNKprcMPGUzNMn9XIM-jWM",
+  authDomain: "payal-studio-7fece.firebaseapp.com",
+  projectId: "payal-studio-7fece",
+  storageBucket: "payal-studio-7fece.firebasestorage.app",
+  messagingSenderId: "357368619641",
+  appId: "1:357368619641:web:965d084ab23228ff42aaa8",
+  measurementId: "G-BHFD6H28J2"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+console.log("Firebase Connected");
+</script>
 </body>
 </html>
