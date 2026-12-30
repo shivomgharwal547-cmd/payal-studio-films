@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>Payal Photography & Films</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--gold:#d8b56d;--text:#f4efe5;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,serif}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;background:#090909ed;border-bottom:1px solid #333;z-index:3}.bar{max-width:1100px;margin:auto;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}.logo{color:var(--gold);letter-spacing:2px;font-weight:bold}.logo small{display:block;color:#eee;font:10px Arial;letter-spacing:3px;margin-top:5px}
+nav{display:flex;gap:18px;font:11px Arial;letter-spacing:1px;text-transform:uppercase}nav a:hover{color:var(--gold)}.btn,button{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:12px 17px;cursor:pointer;font:11px Arial;letter-spacing:1px;text-transform:uppercase}.btn:hover,button:hover{background:var(--gold);color:#111}
+.wrap{max-width:1100px;width:90%;margin:auto}.hero{min-height:570px;display:flex;align-items:center;background:linear-gradient(90deg,#080808ee,#08080880),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=80') center/cover}.hero h1{font-size:clamp(45px,7vw,78px);font-weight:normal;line-height:1.04;margin:18px 0}.gold{color:var(--gold)}.eyebrow{font:11px Arial;letter-spacing:4px;color:var(--gold);text-transform:uppercase}.hero p{font:14px/1.8 Arial;color:#ddd;max-width:520px}.section{padding:75px 0}.center{text-align:center}.center h2{font-size:42px;font-weight:normal}.muted{color:var(--muted);font:13px/1.8 Arial}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{height:300px;position:relative;overflow:hidden}.tile img{width:100%;height:100%;object-fit:cover;opacity:.78}.tile h3{position:absolute;bottom:12px;left:20px;font-size:26px;font-weight:normal}.panel{background:var(--panel);border:1px solid #3d3320;padding:26px;margin:18px 0}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.field{background:#0d0d0d;border:1px solid #555;color:white;padding:12px;min-width:0;font:14px Arial}.field.wide{width:100%;margin:8px 0}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.event{border:1px solid #514329;padding:16px;margin:12px 0;background:#101010}.event h3{margin:0 0 8px;color:var(--gold);font-weight:normal}.event small{color:#aaa;font:11px Arial}.event-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.qr{width:160px;height:160px;background:white;padding:8px;object-fit:contain}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}.gallery img{width:100%;height:160px;object-fit:cover}.notice{font:11px/1.6 Arial;color:#b9aa89;margin-top:12px}.hidden{display:none!important}footer{border-top:1px solid #333;padding:25px 0;color:#999;font:11px Arial}
+@media(max-width:720px){nav{display:none}.tiles,.admin-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.hero{min-height:520px}.center h2{font-size:34px}}
+</style>
+
+<style>
+.instagram-follow{position:fixed;right:18px;bottom:18px;z-index:99;display:inline-block;
+background:#d8b56d;color:#090909;padding:13px 18px;border:1px solid #f4d99b;
+font: bold 12px Arial,sans-serif;letter-spacing:.5px;text-decoration:none;
+box-shadow:0 4px 18px #0009;border-radius:2px}
+.instagram-follow:hover{background:#f4d99b;color:#090909}
+@media(max-width:600px){.instagram-follow{right:10px;bottom:10px;padding:11px 13px;font-size:11px}}
+</style>
+
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#home">PAYAL STUDIO<small>PHOTOGRAPHY & FILMS</small></a><nav><a href="#home">Home</a><a href="#work">Portfolio</a><a href="#events">Events</a><a href="#admin">Admin Demo</a></nav><a class="btn" href="#contact">Book Now</a></div></header>
+<main id="home">
+<section class="hero"><div class="wrap"><div class="eyebrow">Wedding Photography · Films · Stories</div><h1>Every Moment.<br><span class="gold">Forever Yours.</span></h1><p>Thoughtful photography and cinematic films for the moments that matter most.</p><div class="row"><a class="btn" href="#work">Explore Portfolio</a><a class="btn" href="#contact">Book Your Date</a></div></div></section>
+<section class="section" id="work"><div class="wrap center"><div class="eyebrow">Our portfolio</div><h2>Stories We Capture</h2><p class="muted">Wedding celebrations, pre-wedding portraits and cinematic films.</p><div class="tiles">
+<div class="tile"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80"><h3>Weddings</h3></div>
+<div class="tile"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80"><h3>Cinematic Films</h3></div>
+<div class="tile"><img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=80"><h3>Pre-Wedding</h3></div></div></div></section>
+<section class="section" id="events"><div class="wrap center"><div class="eyebrow">Guest access</div><h2>Find Your Wedding Gallery</h2><p class="muted">Scan the event QR code or enter the event code shared by the studio.</p><div class="panel"><input class="field" id="guestCode" placeholder="Enter event code"><button onclick="openGuest()">Open Gallery</button><div id="guestResult"></div><p class="notice">This is a local prototype. Event records and photo previews are stored only in this browser.</p></div></div></section>
+<section class="section" id="admin"><div class="wrap"><div class="center"><div class="eyebrow">Studio workspace</div><h2>Admin Dashboard – Prototype</h2><p class="muted">Create event entries, add sample photos and generate a QR preview.</p></div>
+<div class="admin-grid"><div class="panel"><h3 class="gold">Create a wedding event</h3><input class="field wide" id="eventName" placeholder="Event name e.g. Rahul & Priya Wedding"><input class="field wide" id="eventDate" type="date"><textarea class="field wide" id="eventNote" rows="3" placeholder="Short event note (optional)"></textarea><button onclick="createEvent()">Create Event</button><p class="notice">A short event code is generated automatically. No cloud upload happens in this demo.</p></div>
+<div class="panel"><h3 class="gold">Add demo photos</h3><select class="field wide" id="photoEvent"><option value="">Choose an event</option></select><input class="field wide" type="file" id="photoFiles" accept="image/*" multiple><button onclick="addPhotos()">Add photo previews</button><p class="notice">Selected images are previewed in this browser only; they are not uploaded to Google Drive.</p></div></div>
+<div class="panel"><h3 class="gold">Your events</h3><div id="eventList"><p class="muted">No events created yet.</p></div></div></div></section>
+<section class="section" id="contact"><div class="wrap center"><div class="eyebrow">Let's create something timeless</div><h2>Book Payal Photography & Films</h2><p class="muted">Add your official business WhatsApp number and email before publishing.</p><a class="btn" href="https://wa.me/?text=Hello%20Payal%20Photography%20%26%20Films%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking." target="_blank" rel="noopener">WhatsApp Enquiry</a></div></section>
+</main><footer><div class="wrap">© 2026 PAYAL PHOTOGRAPHY & FILMS · CAPTURING MOMENTS, CREATING MEMORIES</div></footer>
+<script>
+const KEY='payal_stage2_events';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function save(data){localStorage.setItem(KEY,JSON.stringify(data))}
+function code(){return 'PPF-'+Math.random().toString(36).slice(2,7).toUpperCase()}
+function createEvent(){const name=document.getElementById('eventName').value.trim();if(!name){alert('Please enter an event name.');return}const events=load();events.unshift({id:code(),name,date:document.getElementById('eventDate').value,note:document.getElementById('eventNote').value,photos:[]});save(events);document.getElementById('eventName').value='';document.getElementById('eventDate').value='';document.getElementById('eventNote').value='';render()}
+function render(){const events=load(),list=document.getElementById('eventList'),sel=document.getElementById('photoEvent');sel.innerHTML='<option value="">Choose an event</option>';if(!events.length){list.innerHTML='<p class="muted">No events created yet.</p>';return}list.innerHTML='';events.forEach(e=>{const opt=document.createElement('option');opt.value=e.id;opt.textContent=e.name+' ('+e.id+')';sel.appendChild(opt);const d=document.createElement('div');d.className='event';const safeName=e.name.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));d.innerHTML='<h3>'+safeName+'</h3><small>Code: '+e.id+' · '+(e.date||'Date not set')+' · '+e.photos.length+' photo preview(s)</small><div class="event-actions"><button onclick="showQR(\\''+e.id+'\\')">QR Preview</button><button onclick="showEvent(\\''+e.id+'\\')">Open Guest View</button><button onclick="deleteEvent(\\''+e.id+'\\')">Delete Demo Event</button></div><div id="qr-'+e.id+'"></div><div id="view-'+e.id+'"></div>';list.appendChild(d)})}
+function addPhotos(){const id=document.getElementById('photoEvent').value,files=[...document.getElementById('photoFiles').files];if(!id||!files.length){alert('Choose an event and photo files.');return}const events=load(),e=events.find(x=>x.id===id);if(!e)return;files.forEach(f=>{if(f.size<1500000)e.photos.push({name:f.name,url:URL.createObjectURL(f)});else alert(f.name+' is over 1.5 MB; skipped in this browser demo.')});save(events);render();alert('Photo previews added in this browser session.')}
+function showQR(id){const el=document.getElementById('qr-'+id);const link=location.href.split('#')[0]+'?event='+encodeURIComponent(id)+'#events';el.innerHTML='<p class="notice">QR image preview (the link works only where this site is hosted and event data is available):</p><img class="qr" alt="QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(link)+'"><p class="notice">'+link+'</p>'}
+function showEvent(id){const e=load().find(x=>x.id===id);if(!e)return;const el=document.getElementById('view-'+id);el.innerHTML='<h4>'+e.name+'</h4><div class="gallery">'+e.photos.map(p=>'<img src="'+p.url+'" alt="Event photo preview">').join('')+'</div>'+(e.photos.length?'':'<p class="muted">No photo previews added.</p>')}
+function deleteEvent(id){if(!confirm('Delete this local demo event?'))return;save(load().filter(e=>e.id!==id));render()}
+function openGuest(){const id=document.getElementById('guestCode').value.trim().toUpperCase();const e=load().find(x=>x.id===id);const out=document.getElementById('guestResult');if(!e){out.innerHTML='<p class="notice">Event not found in this browser demo. Ask the studio for the correct event code.</p>';return}out.innerHTML='<h3 class="gold">'+e.name+'</h3><div class="gallery">'+e.photos.map(p=>'<img src="'+p.url+'" alt="Wedding photo preview">').join('')+'</div>'+(e.photos.length?'':'<p class="muted">Photos have not been added to this demo event.</p>')}
+const params=new URLSearchParams(location.search);if(params.get('event'))document.getElementById('guestCode').value=params.get('event');render();
+</script>
+
+<a class="instagram-follow" href="https://www.instagram.com/shivomrana273/" target="_blank" rel="noopener noreferrer" aria-label="Follow Payal Studio Films on Instagram">
+  Follow on Instagram · @shivomrana273
+</a>
+
+</body></html>
