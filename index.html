@@ -324,7 +324,27 @@ render();
 <a class="instagram-follow" href="https://www.instagram.com/shivomrana273/" target="_blank" rel="noopener noreferrer" aria-label="Follow Payal Studio Films on Instagram">
 Follow on Instagram · @shivomrana273
 </a>
+<div style="text-align:center;padding:30px;background:#151515;color:#d8b56d">
+  <h2>Payal Studio Admin</h2>
+  <button onclick="adminLogin()" style="padding:12px 25px;background:#d8b56d;border:0;cursor:pointer">
+    Admin Login
+  </button>
+</div>
 
+<script>
+function adminLogin() {
+  const email = prompt("Admin Email डालें");
+  const password = prompt("Password डालें");
+
+  firebase.auth().signInWithEmailAndPassword(email, password)
+    .then(() => {
+      alert("Admin Login Successful!");
+    })
+    .catch(error => {
+      alert("Login Failed: " + error.message);
+    });
+}
+</script>
 </body>
 </html><a class="btn" href="https://drive.google.com/drive/folders/1vD8OQ81aE6zUKQaQFGtivODLcrnH5uZY" target="_blank" rel="noopener">
   View Google Drive Gallery
