@@ -203,6 +203,7 @@ measurementId:"G-BHFD6H28J2"
 const ADMIN_EMAIL="shivomgharwal547@gmail.com";
 const OAUTH_CLIENT_ID="357368619641-ckj2l6j8b7kg6p3i9jmcvpckkubiu6do.apps.googleusercontent.com";
 const PROJECT_NUMBER="357368619641";
+const GOOGLE_API_KEY="AIzaSyAt4rRb-WSbJUNKprcMPGUzNMn9XIM-jWM";
 const DRIVE_SCOPE="https://www.googleapis.com/auth/drive.file";
 const EVENTS_KEY="payal_studio_drive_events_v1";
 
@@ -317,7 +318,7 @@ const view=new google.picker.DocsView(google.picker.ViewId.FOLDERS)
 const picker=new google.picker.PickerBuilder()
 .addView(view)
 .setOAuthToken(driveToken)
-.setDeveloperKey(firebaseConfig.apiKey)
+.setDeveloperKey(GOOGLE_API_KEY)
 .setAppId(PROJECT_NUMBER)
 .setCallback(data=>{
 if(data.action===google.picker.Action.PICKED){
