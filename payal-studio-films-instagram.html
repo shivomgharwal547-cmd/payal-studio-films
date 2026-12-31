@@ -130,8 +130,10 @@ nav{display:none}
 </div>
 
 <div class="panel" id="loginPanel">
+<div class="row">
 <button id="loginBtn" onclick="adminLogin()">Sign in with Google</button>
 <button id="logoutBtn" class="hidden" onclick="adminLogout()">Sign out</button>
+</div>
 <div id="authStatus" class="status">Admin login abhi nahi hua hai.</div>
 </div>
 
@@ -139,8 +141,11 @@ nav{display:none}
 <div class="panel">
 <h3 class="gold">Step 1 · Google Drive connect karein</h3>
 <p class="muted">Drive permission sirf is website ke banaye/choose kiye files ke liye maangi jayegi.</p>
+<div class="row">
 <button onclick="connectDrive()">Connect Google Drive</button>
 <button onclick="chooseRootFolder()">Choose Payal Studio Folder</button>
+<button onclick="disconnectDrive()">Disconnect Drive</button>
+</div>
 <div id="driveStatus" class="status">Drive abhi connect nahi hai.</div>
 </div>
 
@@ -201,12 +206,15 @@ measurementId:"G-BHFD6H28J2"
 };
 
 const ADMIN_EMAIL="shivomgharwal547@gmail.com";
-const OAUTH_CLIENT_ID="357368619641-7u603rpera6do67r8neia9f6gjhbfacj.apps.googleusercontent.com";
+const OAUTH_CLIENT_ID="357368619641-ckj2l6j8b7kg6p3i9jmcvpckkubiu6do.apps.googleusercontent.com";
 const PROJECT_NUMBER="357368619641";
+const GOOGLE_API_KEY="AIzaSyAt4rRb-WSbJUNKprcMPGUzNMn9XIM-jWM";
 const DRIVE_SCOPE="https://www.googleapis.com/auth/drive.file";
 const EVENTS_KEY="payal_studio_drive_events_v1";
+const ROOT_KEY="payal_studio_drive_root_v1";
 
-let auth=null,currentUser=null,driveToken=null,tokenClient=null,selectedRoot=null;
+let auth=null,currentUser=null,driveToken=null,driveExpiresAt=0,tokenClient=null;
+let selectedRoot=(()=>{try{return JSON.parse(localStorage.getItem(ROOT_KEY)||'null')}catch(e){return null}})();
 
 function status(id,msg){
 const el=document.getElementById(id);
@@ -217,6 +225,10 @@ function escapeHtml(s){
 return String(s).replace(/[&<>"']/g,c=>({
 '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
+}
+
+function hasValidDriveToken(){
+return Boolean(driveToken && Date.now() < driveExpiresAt - 10000);
 }
 
 function events(){
@@ -240,6 +252,9 @@ document.getElementById('adminTools').classList.remove('hidden');
 document.getElementById('loginBtn').classList.add('hidden');
 document.getElementById('logoutBtn').classList.remove('hidden');
 status('authStatus','Admin login successful: '+user.email);
+if(selectedRoot){
+status('driveStatus','Saved folder: '+selectedRoot.name+' (Drive connect karne ke liye button dabayein).');
+}
 renderEvents();
 }else{
 document.getElementById('adminTools').classList.add('hidden');
@@ -267,13 +282,13 @@ alert('Is website ke liye admin email authorized nahi hai.');
 }
 
 async function adminLogout(){
-driveToken=null;
-selectedRoot=null;
+disconnectDrive();
 try{await auth.signOut()}catch(e){alert(e.message)}
 }
 
-function initGoogle(){
-if(!window.google||!google.accounts||!google.accounts.oauth2)return;
+function ensureTokenClient(){
+if(!window.google||!google.accounts||!google.accounts.oauth2)return false;
+if(!tokenClient){
 tokenClient=google.accounts.oauth2.initTokenClient({
 client_id:OAUTH_CLIENT_ID,
 scope:DRIVE_SCOPE,
@@ -283,26 +298,42 @@ status('driveStatus','Drive connection failed: '+r.error);
 return;
 }
 driveToken=r.access_token;
-status('driveStatus','Google Drive connected. Ab Payal Studio folder choose karein.');
+driveExpiresAt=Date.now()+(Number(r.expires_in||3600)*1000);
+const folderMsg=selectedRoot?' Folder: '+selectedRoot.name:' Ab Payal Studio folder choose karein.';
+status('driveStatus','Google Drive connected.'+folderMsg);
 }
 });
 }
+return true;
+}
 
-function connectDrive(){
+function connectDrive(forceConsent=false){
 if(!currentUser||currentUser.email.toLowerCase()!==ADMIN_EMAIL){
 alert('Pehle admin login karein.');
 return;
 }
-if(!tokenClient)initGoogle();
-if(!tokenClient){
+if(!ensureTokenClient()){
 alert('Google sign-in library load nahi hui. Page refresh karke dobara try karein.');
 return;
 }
-tokenClient.requestAccessToken({prompt:''});
+status('driveStatus','Google Drive permission popup khul raha hai...');
+tokenClient.requestAccessToken({
+prompt:forceConsent?'consent':'',
+hint:currentUser.email
+});
+}
+
+function disconnectDrive(){
+if(driveToken && window.google?.accounts?.oauth2){
+google.accounts.oauth2.revoke(driveToken,()=>{});
+}
+driveToken=null;
+driveExpiresAt=0;
+status('driveStatus','Google Drive disconnected.');
 }
 
 function chooseRootFolder(){
-if(!driveToken){
+if(!hasValidDriveToken()){
 alert('Pehle Connect Google Drive dabayein.');
 return;
 }
@@ -317,11 +348,12 @@ const view=new google.picker.DocsView(google.picker.ViewId.FOLDERS)
 const picker=new google.picker.PickerBuilder()
 .addView(view)
 .setOAuthToken(driveToken)
-.setDeveloperKey(firebaseConfig.apiKey)
+.setDeveloperKey(GOOGLE_API_KEY)
 .setAppId(PROJECT_NUMBER)
 .setCallback(data=>{
 if(data.action===google.picker.Action.PICKED){
 selectedRoot={id:data.docs[0].id,name:data.docs[0].name};
+localStorage.setItem(ROOT_KEY,JSON.stringify(selectedRoot));
 status('driveStatus','Selected Drive folder: '+selectedRoot.name);
 }
 })
@@ -331,6 +363,7 @@ picker.setVisible(true);
 }
 
 async function driveRequest(url,options={}){
+if(!hasValidDriveToken())throw new Error('Drive token expire ho gaya hai. Dobara Connect Google Drive dabayein.');
 const r=await fetch(url,{
 ...options,
 headers:{Authorization:'Bearer '+driveToken,...(options.headers||{})}
@@ -343,7 +376,7 @@ return r.status===204?null:r.json();
 }
 
 async function createEvent(){
-if(!driveToken||!selectedRoot){
+if(!hasValidDriveToken()||!selectedRoot){
 alert('Drive connect karein aur Payal Studio folder select karein.');
 return;
 }
@@ -376,7 +409,7 @@ status('uploadStatus','Event folder ban gaya. Ab event choose karke photos uploa
 }
 
 async function uploadPhotos(){
-if(!driveToken){
+if(!hasValidDriveToken()){
 alert('Pehle Google Drive connect karein.');
 return;
 }
@@ -469,7 +502,7 @@ window.open(u.href,'_blank','noopener');
 
 window.addEventListener('load',()=>{
 initFirebase();
-setTimeout(initGoogle,700);
+ensureTokenClient();
 renderEvents();
 });
 </script>
